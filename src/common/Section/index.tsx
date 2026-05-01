@@ -17,6 +17,7 @@ interface SectionProps {
   type?: string;
   id?: number;
   showSimilarShows?: boolean;
+  language?: string;
 }
 
 const Section: FC<SectionProps> = ({
@@ -26,6 +27,7 @@ const Section: FC<SectionProps> = ({
   type,
   id,
   showSimilarShows,
+  language,
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, {
@@ -47,6 +49,7 @@ const Section: FC<SectionProps> = ({
       page: 1,
       showSimilarShows,
       id,
+      language,
     },
     {
       skip: !inView,
@@ -71,7 +74,7 @@ const Section: FC<SectionProps> = ({
           <h3 className="sm:text-[22.25px] xs:text-[20px] text-[18.75px] dark:text-gray-50 sm:font-bold font-semibold">{title}</h3>
           <div className="line" />
         </div>
-        {!showSimilarShows && (
+        {!showSimilarShows && !language && (
           <Link to={`/${category}?type=${type}`} className={linkStyle}>
             View all
           </Link>

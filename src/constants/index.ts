@@ -4,6 +4,7 @@ import { GoDeviceDesktop } from "react-icons/go";
 import { AiOutlineHome } from "react-icons/ai";
 import { TbMovie } from "react-icons/tb";
 import { MdOutlineLiveTv } from "react-icons/md";
+import { FaRegBookmark } from "react-icons/fa";
 
 import { ITheme, INavLink } from "../types";
 
@@ -22,6 +23,11 @@ export const navLinks: INavLink[] = [
     title: "tv series",
     path: "/tv",
     icon: MdOutlineLiveTv,
+  },
+  {
+    title: "watchlist",
+    path: "/watchlist",
+    icon: FaRegBookmark,
   },
 ];
 
@@ -54,7 +60,24 @@ export const footerLinks = [
   "Privacy policy",
 ];
 
-export const sections = [
+interface Section {
+  title: string;
+  category: string;
+  type?: string;
+  language?: string;
+}
+
+export const sections: Section[] = [
+  {
+    title: "Trending Tamil movies",
+    category: "movie",
+    language: "ta",
+  },
+  {
+    title: "Trending Telugu movies",
+    category: "movie",
+    language: "te",
+  },
   {
     title: "Trending movies",
     category: "movie",

@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { BsMoonStarsFill } from "react-icons/bs";
 import { AiOutlineMenu } from "react-icons/ai";
 import { FiSun } from "react-icons/fi";
+import { FaHeart } from "react-icons/fa";
 import throttle from "lodash.throttle";
 
 import { ThemeMenu, Logo } from "..";
@@ -68,15 +69,28 @@ const Header = () => {
       <nav
         className={cn(maxWidth, `flex justify-between flex-row items-center`)}
       >
-        <Logo
-          logoColor={cn(
-            isNotFoundPage
-              ? "text-black dark:text-primary"
-              : !isNotFoundPage && isActive
-              ? "text-black dark:text-primary"
-              : "text-primary"
-          )}
-        />
+        <div className="flex flex-row items-center md:gap-5 gap-3">
+          <Logo
+            logoColor={cn(
+              isNotFoundPage
+                ? "text-black dark:text-primary"
+                : !isNotFoundPage && isActive
+                ? "text-black dark:text-primary"
+                : "text-primary"
+            )}
+          />
+          <span
+            className={cn(
+              "inline-flex items-center xs:gap-2 gap-[6px] font-nunito italic font-semibold tracking-wide md:text-[22px] sm:text-[19px] xs:text-[16px] text-[14px]",
+              isNotFoundPage || isActive
+                ? "dark:text-gray-300 text-gray-700"
+                : "text-gray-200"
+            )}
+          >
+            Hi Karthik
+            <FaHeart className="text-[#ff0000] heartbeat" />
+          </span>
+        </div>
 
         <div className=" hidden md:flex flex-row gap-8 items-center text-gray-600 dark:text-gray-300">
           <ul className="flex flex-row gap-8 capitalize text-[14.75px] font-medium">

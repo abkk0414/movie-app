@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { m } from "framer-motion";
 import { useParams } from "react-router-dom";
+import { FaBookmark, FaRegBookmark } from "react-icons/fa";
 
 import { Poster, Loader, Error, Section } from "@/common";
-import { Casts, Videos, Genre } from "./components";
+import { Casts, Videos, Genre, WatchProviders } from "./components";
 
 import { useGetShowQuery } from "@/services/TMDB";
 import { useMotion } from "@/hooks/useMotion";
+import { useWatchlist } from "@/context/watchlistContext";
 import { mainHeading, maxWidth, paragraph } from "@/styles";
 import { cn } from "@/utils/helper";
 
@@ -14,6 +16,9 @@ const Detail = () => {
   const { category, id } = useParams();
   const [show, setShow] = useState<Boolean>(false);
   const { fadeDown, staggerContainer } = useMotion();
+  const { has, toggle } = useWatchlist();
+  const cat = category as "movie" | "tv";
+  const saved = has(String(id), cat);
 
   const {
     data: movie,
@@ -54,7 +59,10 @@ const Detail = () => {
     genres,
     videos,
     credits,
+    release_date,
+    first_air_date,
   } = movie;
+  const year = (release_date || first_air_date || "").slice(0, 4);
 
   const backgroundStyle = {
     backgroundImage: `linear-gradient(to top, rgba(0,0,0), rgba(0,0,0,0.98),rgba(0,0,0,0.8) ,rgba(0,0,0,0.4)),url('https://image.tmdb.org/t/p/original/${posterPath}'`,
@@ -91,6 +99,32 @@ const Detail = () => {
               })}
             </m.ul>
 
+            <m.div variants={fadeDown} className="will-change-transform motion-reduce:transform-none">
+              <button
+                type="button"
+                onClick={() =>
+                  toggle({
+                    id: String(id),
+                    category: cat,
+                    title: title || name,
+                    poster_path: posterPath,
+                    addedAt: Date.now(),
+                    year,
+                  })
+                }
+                aria-pressed={saved}
+                className={cn(
+                  "inline-flex items-center gap-2 sm:py-2 py-[6px] sm:px-5 px-4 rounded-full sm:text-[15.25px] text-[14px] font-medium shadow-md hover:-translate-y-[2px] active:translate-y-[1px] transition-all duration-300",
+                  saved
+                    ? "bg-gray-800 text-gray-100 border border-gray-600"
+                    : "bg-[#ff0000] text-gray-50"
+                )}
+              >
+                {saved ? <FaBookmark /> : <FaRegBookmark />}
+                {saved ? "Remove from Watchlist" : "Add to Watchlist"}
+              </button>
+            </m.div>
+
             <m.p variants={fadeDown} className={`${paragraph} will-change-transform motion-reduce:transform-none`}>
               <span>
                 {overview.length > 280
@@ -113,6 +147,8 @@ const Detail = () => {
           </m.div>
         </div>
       </section>
+
+      <WatchProviders category={String(category)} id={Number(id)} />
 
       <Videos videos={videos.results} />
 
